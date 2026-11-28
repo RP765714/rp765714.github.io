@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.funplay.arcade",
+      "sha256_cert_fingerprints": [
+        "CF:DE:81:EB:62:FC:06:8C:33:F7:D6:68:9D:8D:14:08:F9:B2:FD:31:C8:84:06:B2:9E:58:DC:80:97:5A:F0:47",
+        "8F:C0:4D:35:95:A6:28:2E:EC:E4:9B:27:3A:33:C7:45:DA:E6:BC:8F:E3:D2:EF:36:79:33:F6:22:E3:B2:F8:F5",
+        "B9:9E:8A:60:79:2B:5B:6F:1C:62:E4:AC:07:DD:A2:BD:56:91:FA:E1:42:17:DE:BB:C5:63:D1:37:B5:37:64:1A"
+      ]
+    }
+  }
+]
