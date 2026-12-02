@@ -2,65 +2,68 @@
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mini Game & Ad Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hyper Car Racing 12 Levels</title>
     <style>
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
         }
         body {
-            background-color: #0f172a;
+            background-color: #090d16;
             color: #f8fafc;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            padding: 10px;
+            padding: 8px;
         }
         .app-container {
             width: 100%;
             max-width: 450px;
             background-color: #1e293b;
-            border-radius: 16px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.65);
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            min-height: 90vh;
+            min-height: 92vh;
         }
         header {
-            background: linear-gradient(135deg, #4f46e5, #7c3aed);
-            padding: 15px;
+            background: linear-gradient(135deg, #4338ca, #7e22ce);
+            padding: 14px;
             text-align: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
         }
         .wallet-card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(5px);
-            border-radius: 10px;
-            padding: 10px 15px;
-            margin-top: 10px;
+            background: rgba(15, 23, 42, 0.35);
+            backdrop-filter: blur(6px);
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-top: 8px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            border: 1px solid rgba(255,255,255,0.12);
         }
         .balance-text {
-            font-size: 14px;
-            color: #cbd5e1;
+            font-size: 12px;
+            color: #e2e8f0;
         }
         .balance-amount {
-            font-size: 22px;
+            font-size: 21px;
             font-weight: bold;
-            color: #38bdf8;
+            color: #facc15;
         }
         .notice-banner {
             background-color: #b45309;
             color: #fef3c7;
-            padding: 10px 15px;
-            font-size: 13px;
+            padding: 8px 12px;
+            font-size: 12px;
             text-align: center;
             display: none;
             border-bottom: 2px solid #f59e0b;
@@ -72,22 +75,22 @@
         }
         nav button {
             flex: 1;
-            padding: 12px 5px;
+            padding: 11px 4px;
             background: none;
             border: none;
             color: #94a3b8;
             font-weight: bold;
-            font-size: 13px;
+            font-size: 12px;
             cursor: pointer;
-            transition: 0.3s;
+            transition: 0.2s;
         }
         nav button.active {
             color: #38bdf8;
             border-bottom: 3px solid #38bdf8;
-            background-color: rgba(56, 189, 248, 0.05);
+            background-color: rgba(56, 189, 248, 0.08);
         }
         main {
-            padding: 15px;
+            padding: 14px;
             flex: 1;
             overflow-y: auto;
         }
@@ -101,56 +104,345 @@
             width: 100%;
             padding: 12px;
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
             font-size: 15px;
             font-weight: bold;
             cursor: pointer;
             transition: 0.2s;
-            margin-top: 10px;
+            margin-top: 8px;
         }
-        .btn-primary {
-            background-color: #2563eb;
-            color: white;
+        .btn:active:not(:disabled) {
+            transform: scale(0.97);
         }
-        .btn-primary:hover {
-            background-color: #1d4ed8;
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
         }
-        .btn-success {
-            background-color: #16a34a;
-            color: white;
-        }
-        .btn-warning {
-            background-color: #d97706;
-            color: white;
-        }
-        .game-card {
-            background-color: #334155;
-            border-radius: 10px;
+        .btn-primary { background-color: #2563eb; color: white; }
+        .btn-success { background-color: #16a34a; color: white; }
+        .btn-warning { background-color: #d97706; color: white; }
+
+        /* Hero Car & Level Card */
+        .hero-card {
+            background: linear-gradient(145deg, #172554, #312e81);
+            border: 1px solid #6366f1;
+            border-radius: 16px;
             padding: 15px;
+            text-align: center;
+            margin-bottom: 14px;
+            box-shadow: 0 6px 18px rgba(49, 46, 129, 0.4);
+        }
+        .level-selector-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.75);
+            padding: 8px 12px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border: 1px solid #38bdf8;
+        }
+        .lvl-nav-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .lvl-nav-btn:disabled {
+            background: #334155;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+        .selected-preview {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 10px;
+            padding: 9px;
+            margin: 10px 0;
+            font-size: 11px;
+            color: #cbd5e1;
+        }
+        .selected-preview div span {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            color: #38bdf8;
+            margin-top: 2px;
+        }
+
+        /* Shop Sub-tabs */
+        .shop-tabs {
+            display: flex;
+            gap: 6px;
             margin-bottom: 12px;
+        }
+        .shop-tab-btn {
+            flex: 1;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: #cbd5e1;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .shop-tab-btn.active {
+            background: #2563eb;
+            color: white;
+            border-color: #3b82f6;
+        }
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .shop-item {
+            background-color: #334155;
+            border-radius: 12px;
+            padding: 11px;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+        .shop-item.equipped {
+            border-color: #22c55e;
+            background-color: #1e293b;
+        }
+        .shop-icon {
+            font-size: 30px;
+            margin-bottom: 5px;
+        }
+        .shop-name {
+            font-size: 12px;
+            font-weight: bold;
+            color: #f8fafc;
+        }
+        .shop-meta {
+            font-size: 11px;
+            color: #94a3b8;
+            margin: 4px 0 8px;
+        }
+        .shop-btn {
+            width: 100%;
+            padding: 7px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Full Screen Racing Overlay */
+        #racingFullscreen {
+            position: fixed;
+            inset: 0;
+            background: #090d16;
+            z-index: 2000;
+            display: none;
+            flex-direction: column;
+        }
+        .race-hud {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.85), transparent);
+            z-index: 10;
+            pointer-events: none;
+        }
+        .hud-top-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-        .game-title {
-            font-weight: bold;
-            font-size: 15px;
-            color: #f1f5f9;
+        .hud-badges {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
         }
-        .game-desc {
+        .hud-pill {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid #38bdf8;
+            color: #f8fafc;
+            padding: 5px 10px;
+            border-radius: 16px;
             font-size: 12px;
-            color: #94a3b8;
-            margin-top: 3px;
+            font-weight: bold;
         }
-        .game-area {
-            background-color: #0f172a;
+        .exit-race-btn {
+            pointer-events: auto;
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: rgba(30, 41, 59, 0.9);
             border-radius: 10px;
-            padding: 20px;
-            text-align: center;
-            margin-top: 10px;
+            overflow: hidden;
+            border: 1px solid #475569;
         }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #22c55e, #facc15);
+            transition: width 0.1s linear;
+        }
+        #gameCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Controls: Steering Left, Brake & Power Right */
+        .race-controls {
+            position: absolute;
+            bottom: 16px;
+            left: 14px;
+            right: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            z-index: 10;
+            pointer-events: none;
+        }
+        #steeringWheel {
+            pointer-events: auto;
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #1e293b 35%, #090d16 72%);
+            border: 10px solid #475569;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.8), inset 0 0 12px rgba(56,189,248,0.5);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            touch-action: none;
+        }
+        #steeringWheel::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 10px;
+            background: #64748b;
+        }
+        #steeringWheel::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 50%;
+            bottom: 0;
+            background: #64748b;
+        }
+        .wheel-center {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #38bdf8;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            color: #0f172a;
+            font-weight: bold;
+        }
+
+        .pedals-group {
+            pointer-events: auto;
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+        }
+        #brakePedal {
+            width: 74px;
+            height: 92px;
+            border-radius: 14px;
+            background: linear-gradient(180deg, #ef4444, #991b1b);
+            border: 3px solid #fca5a5;
+            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.5);
+            color: white;
+            font-weight: bold;
+            font-size: 13px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            touch-action: none;
+        }
+        #brakePedal.pressed {
+            transform: scale(0.92);
+            background: #7f1d1d;
+            border-color: #fef2f2;
+        }
+        #powerPedal {
+            width: 84px;
+            height: 118px;
+            border-radius: 16px;
+            background: linear-gradient(180deg, #22c55e, #15803d);
+            border: 3px solid #86efac;
+            box-shadow: 0 6px 20px rgba(22, 163, 74, 0.55);
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            touch-action: none;
+        }
+        #powerPedal.pressed {
+            transform: scale(0.93);
+            background: linear-gradient(180deg, #f59e0b, #d97706);
+            border-color: #fde047;
+        }
+
+        /* Level Win / Accident Overlay inside Race */
+        #raceResultOverlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(9, 13, 22, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 30;
+            padding: 20px;
+        }
+        .result-box {
+            background: #1e293b;
+            border: 2px solid #facc15;
+            border-radius: 18px;
+            padding: 24px 20px;
+            width: 100%;
+            max-width: 340px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(250, 204, 21, 0.35);
+        }
+        .result-box.crash-box {
+            border-color: #ef4444;
+            box-shadow: 0 0 30px rgba(239, 68, 68, 0.45);
+        }
+
+        /* Forms & Modals */
         .form-group {
-            margin-bottom: 15px;
+            margin-bottom: 14px;
             text-align: left;
         }
         .form-group label {
@@ -162,7 +454,7 @@
         .form-control {
             width: 100%;
             padding: 10px;
-            border-radius: 6px;
+            border-radius: 8px;
             border: 1px solid #475569;
             background-color: #0f172a;
             color: white;
@@ -170,18 +462,15 @@
         }
         .modal {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             background-color: rgba(0,0,0,0.85);
             display: flex;
             justify-content: center;
             align-items: center;
-            z-index: 1000;
+            z-index: 3000;
             visibility: hidden;
             opacity: 0;
-            transition: 0.3s;
+            transition: 0.25s;
         }
         .modal.active {
             visibility: visible;
@@ -189,31 +478,12 @@
         }
         .modal-content {
             background-color: #1e293b;
-            padding: 25px;
-            border-radius: 12px;
+            padding: 22px;
+            border-radius: 14px;
             text-align: center;
-            width: 85%;
+            width: 86%;
             max-width: 350px;
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
-        }
-        .grid-game {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            margin-top: 15px;
-        }
-        .grid-card {
-            background-color: #334155;
-            height: 70px;
-            border-radius: 8px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 24px;
-            cursor: pointer;
-        }
-        .grid-card.flipped {
-            background-color: #2563eb;
+            border: 1px solid #38bdf8;
         }
     </style>
 </head>
@@ -221,13 +491,13 @@
 
 <div class="app-container">
     <header>
-        <h2 style="font-size: 18px;">মিনি গেম পোর্টাল</h2>
+        <h2 style="font-size: 17px;">🏁 হাইপার কার রেসিং (১২ লেভেল)</h2>
         <div class="wallet-card">
             <div>
-                <div class="balance-text">আপনার মোট ব্যালেন্স</div>
-                <div class="balance-amount"><span id="userBalance">0</span> ৳</div>
+                <div class="balance-text">মোট কয়েন / ব্যালেন্স</div>
+                <div class="balance-amount">🪙 <span id="userBalance">0</span></div>
             </div>
-            <button class="btn btn-warning" style="width: auto; padding: 6px 12px; margin:0;" onclick="switchTab('withdraw')">উইথড্র</button>
+            <button class="btn btn-warning" style="width: auto; padding: 7px 12px; margin:0; font-size: 13px;" onclick="switchTab('withdraw')">উইথড্র</button>
         </div>
     </header>
 
@@ -236,67 +506,65 @@
     </div>
 
     <nav>
-        <button id="nav-games" class="active" onclick="switchTab('games')">🎮 গেমস</button>
+        <button id="nav-games" class="active" onclick="switchTab('games')">🏎️ রেস ও শপ</button>
         <button id="nav-watch" onclick="switchTab('watch')">📺 অ্যাড দেখুন</button>
         <button id="nav-withdraw" onclick="switchTab('withdraw')">৳ উইথড্র</button>
         <button id="nav-profile" onclick="switchTab('profile')">👤 প্রোফাইল</button>
     </nav>
 
     <main>
-        <!-- Tab 1: Games -->
+        <!-- Tab 1: Car Game & Shop -->
         <div id="tab-games" class="tab-content active">
-            <h3 style="margin-bottom: 10px; font-size: 15px; color: #38bdf8;">খেলুন এবং রিওয়ার্ড জিতুন</h3>
-            
-            <div class="game-card">
-                <div>
-                    <div class="game-title">১. স্টার ক্যাচার</div>
-                    <div class="game-desc">তারা ধরুন ও পয়েন্ট বাড়ান</div>
+            <div class="hero-card">
+                <div style="font-size: 40px;" id="heroCarEmoji">🏎️</div>
+                <h3 style="font-size: 16px; color: #f8fafc; margin-top: 3px;">লং-ট্র্যাক হাইপার রেসিং</h3>
+                <p style="font-size: 11px; color: #cbd5e1; margin-top: 2px;">লেভেল জিতলে অ্যাড আসবে; অ্যাড শেষ হলেই পরের লেভেলে যাওয়া যাবে!</p>
+                
+                <!-- Level Selector (1 to 12) -->
+                <div class="level-selector-bar">
+                    <button class="lvl-nav-btn" id="prevLvlBtn" onclick="changeSelectedLevel(-1)">◀</button>
+                    <div>
+                        <div style="font-size: 15px; font-weight: bold; color: #facc15;">লেভেল <span id="selectedLevelText">1</span> / 12</div>
+                        <div style="font-size: 11px; color: #94a3b8;" id="levelDifficultyText">লং ট্র্যাক • ২ প্রতিদ্বন্দ্বী গাড়ি</div>
+                    </div>
+                    <button class="lvl-nav-btn" id="nextLvlBtn" onclick="changeSelectedLevel(1)">▶</button>
                 </div>
-                <button class="btn btn-primary" style="width: auto; padding: 6px 15px;" onclick="startGame(1)">খেলুন</button>
+
+                <div class="selected-preview">
+                    <div>গাড়ি<span id="currentCarLabel">Ferrari SF90</span></div>
+                    <div>ডিজাইন<span id="currentDesignLabel">Carbon Pro</span></div>
+                    <div>রোড<span id="currentRoadLabel">সিটি হাইওয়ে</span></div>
+                </div>
+
+                <button class="btn btn-success" style="font-size: 16px; padding: 13px;" onclick="startRacingGame()">
+                    ▶️ লেভেল <span id="startBtnLvl">1</span> শুরু করুন
+                </button>
             </div>
 
-            <div class="game-card">
-                <div>
-                    <div class="game-title">২. মেমোরি ম্যাচ</div>
-                    <div class="game-desc">কার্ড মেলাুন এবং ব্রেইন টেস্ট করুন</div>
-                </div>
-                <button class="btn btn-primary" style="width: auto; padding: 6px 15px;" onclick="startGame(2)">খেলুন</button>
+            <!-- Shop Section -->
+            <h4 style="font-size: 14px; color: #38bdf8; margin-bottom: 8px;">🛒 কয়েন দিয়ে নতুন সুপারকার, ডিজাইন ও রোড কিনুন</h4>
+            <div class="shop-tabs">
+                <button id="shopTab-cars" class="shop-tab-btn active" onclick="switchShopTab('cars')">🏎️ নতুন গাড়ি</button>
+                <button id="shopTab-designs" class="shop-tab-btn" onclick="switchShopTab('designs')">🎨 ডিজাইন</button>
+                <button id="shopTab-roads" class="shop-tab-btn" onclick="switchShopTab('roads')">🛣️ নতুন রোড</button>
             </div>
 
-            <div class="game-card">
-                <div>
-                    <div class="game-title">৩. স্পিড ট্যাপ</div>
-                    <div class="game-desc">৩০ সেকেন্ডে দ্রুত ট্যাপ করুন</div>
-                </div>
-                <button class="btn btn-primary" style="width: auto; padding: 6px 15px;" onclick="startGame(3)">খেলুন</button>
-            </div>
-
-            <div class="game-card">
-                <div>
-                    <div class="game-title">৪. ম্যাথ স্প্রিন্ট</div>
-                    <div class="game-desc">সহজ অংক সমাধান করুন</div>
-                </div>
-                <button class="btn btn-primary" style="width: auto; padding: 6px 15px;" onclick="startGame(4)">খেলুন</button>
-            </div>
-
-            <!-- Active Game Screen Container -->
-            <div id="gameScreen" class="game-area" style="display: none;">
-                <h4 id="activeGameTitle" style="margin-bottom: 10px;">গেম চলছে...</h4>
-                <div id="gamePlayArea"></div>
-                <button class="btn btn-warning" onclick="closeGame()" style="margin-top: 15px;">গেম বন্ধ করুন</button>
-            </div>
+            <div id="shopItemsGrid" class="shop-grid"></div>
         </div>
 
         <!-- Tab 2: Watch Ads -->
         <div id="tab-watch" class="tab-content">
             <div style="text-align: center; padding: 20px 10px;">
-                <h3 style="color: #38bdf8; margin-bottom: 10px;">একটানা ভিডিও দেখুন</h3>
-                <p style="font-size: 13px; color: #cbd5e1; margin-bottom: 20px;">
-                    প্রতিটি রিওয়ার্ডেড ভিডিও অ্যাড সম্পূর্ণ শেষ করলে ১ টাকা যোগ হবে।
+                <h3 style="color: #38bdf8; margin-bottom: 10px;">ভিডিও দেখে কয়েন জমান</h3>
+                <p style="font-size: 13px; color: #cbd5e1; margin-bottom: 12px; line-height: 1.5;">
+                    নিচের বাটনে চাপ দিলে একটি ভিডিও বিজ্ঞাপন চালু হবে। বিজ্ঞাপনটি সম্পূর্ণ দেখা শেষ হলে আপনার ওয়ালেটে <b>১০ কয়েন</b> যোগ হবে।
                 </p>
-                <div style="font-size: 50px; margin-bottom: 20px;">🎬</div>
-                <button class="btn btn-success" style="font-size: 18px; padding: 15px;" onclick="showAdmobRewardedAd()">
-                    ভিডিও অ্যাড দেখুন
+                <div style="background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 10px; font-size: 12px; color: #94a3b8; margin-bottom: 18px;">
+                    ℹ️ প্রতিটি অ্যাড শেষে আপনি পুনরায় বাটনে চাপ দিয়ে পরের অ্যাড দেখতে পারবেন।
+                </div>
+                <div style="font-size: 52px; margin-bottom: 16px;">🎬</div>
+                <button class="btn btn-success" style="font-size: 17px; padding: 14px;" onclick="showAdmobRewardedAd('manual')">
+                    ভিডিও অ্যাড দেখুন (+১০ কয়েন)
                 </button>
             </div>
         </div>
@@ -319,12 +587,12 @@
             </div>
 
             <div class="form-group">
-                <label>উইথড্র অ্যামাউন্ট (টাকা)</label>
+                <label>উইথড্র অ্যামাউন্ট (কয়েন / টাকা)</label>
                 <select id="withdrawAmountSelect" class="form-control">
-                    <option value="500">৫০০ টাকা</option>
-                    <option value="800">৮০০ টাকা</option>
-                    <option value="1500">১৫০০ টাকা</option>
-                    <option value="2500">২৫০০ টাকা</option>
+                    <option value="500">৫০০ কয়েন</option>
+                    <option value="800">৮০০ কয়েন</option>
+                    <option value="1500">১৫০০ কয়েন</option>
+                    <option value="2500">২৫০০ কয়েন</option>
                 </select>
             </div>
 
@@ -360,12 +628,62 @@
     </main>
 </div>
 
-<!-- Modal Dialog for Ads & Confirmations -->
+<!-- Full-Screen Car Racing View -->
+<div id="racingFullscreen">
+    <div class="race-hud">
+        <div class="hud-top-row">
+            <div class="hud-badges">
+                <div class="hud-pill">🏆 Lvl <span id="hudLevel">1</span>/12</div>
+                <div class="hud-pill">🥇 পজিশন: <span id="hudRank">1st</span></div>
+                <div class="hud-pill">🪙 <span id="raceCoins">0</span></div>
+                <div class="hud-pill">⚡ <span id="raceSpeed">80</span></div>
+            </div>
+            <button class="exit-race-btn" onclick="stopRacingGame()">✖ বের হন</button>
+        </div>
+        <div class="progress-track">
+            <div id="raceProgressFill" class="progress-fill"></div>
+        </div>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Controls: Steering Left, Brake & Power Right -->
+    <div class="race-controls">
+        <div id="steeringWheel">
+            <div class="wheel-center">🔄</div>
+        </div>
+        <div class="pedals-group">
+            <div id="brakePedal">
+                <span style="font-size: 22px;">🛑</span>
+                <span>ব্রেক</span>
+            </div>
+            <div id="powerPedal">
+                <span style="font-size: 26px;">🔥</span>
+                <span>পাওয়ার</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level Win / Accident Overlay inside Race -->
+    <div id="raceResultOverlay">
+        <div id="resultBoxEl" class="result-box">
+            <div id="resultIcon" style="font-size: 50px; margin-bottom: 8px;">🏆</div>
+            <h2 id="resultTitle" style="color: #facc15; font-size: 22px; margin-bottom: 6px;">লেভেল জিতেছেন!</h2>
+            <p id="resultDesc" style="font-size: 13px; color: #cbd5e1; margin-bottom: 16px; line-height: 1.5;"></p>
+            <button id="nextLevelBtn" class="btn btn-success" style="font-size: 16px; padding: 13px;" onclick="proceedNextLevel()">
+                পরবর্তী লেভেল খেলুন ➡️
+            </button>
+            <button class="btn btn-primary" style="margin-top: 8px;" onclick="stopRacingGame()">গ্যারেজ ও শপে ফিরুন</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Dialog for Ads -->
 <div id="adModal" class="modal">
     <div class="modal-content">
         <h3 id="modalTitle" style="color: #38bdf8; margin-bottom: 10px;">বিজ্ঞাপন লোড হচ্ছে...</h3>
         <p id="modalBody" style="font-size: 14px; color: #cbd5e1; margin-bottom: 15px;">
-            অনুগ্রহ করে অপেক্ষা করুন। ১০ সেকেন্ড পর আপনার একাউন্টে রিওয়ার্ড যোগ হবে।
+            অনুগ্রহ করে অপেক্ষা করুন।
         </p>
         <div id="modalTimer" style="font-size: 24px; font-weight: bold; color: #f59e0b; margin-bottom: 15px;">10</div>
         <button id="modalCloseBtn" class="btn btn-primary" style="display: none;" onclick="closeModal()">বন্ধ করুন</button>
@@ -373,15 +691,54 @@
 </div>
 
 <script>
-    // System Data & LocalStorage Setup
-    const ADMOB_AD_UNIT_ID = "ca-app-pub-2203383273963540/1381542922";
+    // AdMob Rewarded Ad Unit ID
+    const ADMOB_AD_UNIT_ID = "ca-app-pub-7380822806111467/2814364897";
 
+    // Modern Hypercars & Supercars Catalog
+    const CATALOG = {
+        cars: [
+            { id: 'car1', name: 'Ferrari SF90', icon: '🏎️', price: 0, speedBonus: 0, primary: '#e11d48', secondary: '#881337', bodyType: 'ferrari' },
+            { id: 'car2', name: 'Porsche 911 GT3', icon: '🚗', price: 40, speedBonus: 1.4, primary: '#f8fafc', secondary: '#cbd5e1', bodyType: 'porsche' },
+            { id: 'car3', name: 'Lamborghini Revuelto', icon: '⚡', price: 85, speedBonus: 2.8, primary: '#facc15', secondary: '#ca8a04', bodyType: 'lambo' },
+            { id: 'car4', name: 'Bugatti Tourbillon', icon: '🚀', price: 150, speedBonus: 4.2, primary: '#0284c7', secondary: '#0369a1', bodyType: 'bugatti' },
+            { id: 'car5', name: 'Koenigsegg Jesko', icon: '👑', price: 230, speedBonus: 5.8, primary: '#7c3aed', secondary: '#4c1d95', bodyType: 'jesko' }
+        ],
+        designs: [
+            { id: 'des1', name: 'Carbon Pro', icon: '🖤', price: 0, accent: '#111827', neon: false, trim: '#e2e8f0' },
+            { id: 'des2', name: 'Gold Corsa', icon: '✨', price: 35, accent: '#facc15', neon: true, trim: '#fef08a' },
+            { id: 'des3', name: 'Cyber Neon', icon: '⚡', price: 70, accent: '#06b6d4', neon: true, trim: '#67e8f9' },
+            { id: 'des4', name: 'Inferno Red', icon: '🔥', price: 115, accent: '#f97316', neon: true, trim: '#fdba74' }
+        ],
+        roads: [
+            { id: 'road1', name: 'সিটি হাইওয়ে', icon: '🛣️', price: 0, bg: '#14532d', road: '#1e293b', line: '#f8fafc', curb: '#ef4444' },
+            { id: 'road2', name: 'ডেজার্ট র‍্যালি', icon: '🏜️', price: 50, bg: '#92400e', road: '#292524', line: '#fde047', curb: '#f97316' },
+            { id: 'road3', name: 'আর্কটিক আইস', icon: '❄️', price: 95, bg: '#0284c7', road: '#0f172a', line: '#38bdf8', curb: '#e0f2fe' },
+            { id: 'road4', name: 'নিয়ন নাইট সিটি', icon: '🌃', price: 160, bg: '#3b0764', road: '#090d16', line: '#f472b6', curb: '#a855f7' }
+        ]
+    };
+
+    // Persistent User State
     let state = {
         balance: parseInt(localStorage.getItem('user_balance')) || 0,
         email: localStorage.getItem('user_email') || '',
         phone: localStorage.getItem('user_phone') || '',
-        pendingWithdraw: localStorage.getItem('pending_withdraw') === 'true'
+        pendingWithdraw: localStorage.getItem('pending_withdraw') === 'true',
+        unlocked: JSON.parse(localStorage.getItem('unlocked_items')) || ['car1', 'des1', 'road1'],
+        equipped: JSON.parse(localStorage.getItem('equipped_items')) || { car: 'car1', design: 'des1', road: 'road1' },
+        maxUnlockedLevel: Math.min(12, Math.max(1, parseInt(localStorage.getItem('max_unlocked_level')) || 1))
     };
+
+    let selectedLevel = state.maxUnlockedLevel;
+    let currentShopCategory = 'cars';
+    let adPurpose = 'manual'; // 'manual' or 'level_win'
+    let nextLevelAdWatched = false;
+
+    function saveState() {
+        localStorage.setItem('user_balance', state.balance);
+        localStorage.setItem('unlocked_items', JSON.stringify(state.unlocked));
+        localStorage.setItem('equipped_items', JSON.stringify(state.equipped));
+        localStorage.setItem('max_unlocked_level', state.maxUnlockedLevel);
+    }
 
     function init() {
         document.getElementById('userBalance').innerText = state.balance;
@@ -392,12 +749,17 @@
         if (state.pendingWithdraw) {
             document.getElementById('processingNotice').style.display = 'block';
         }
+        updateLevelUI();
+        updateSelectedPreview();
+        renderShop();
     }
 
     function updateBalance(amount) {
         state.balance += amount;
-        localStorage.setItem('user_balance', state.balance);
+        if (state.balance < 0) state.balance = 0;
+        saveState();
         document.getElementById('userBalance').innerText = state.balance;
+        document.getElementById('raceCoins').innerText = state.balance;
     }
 
     function switchTab(tabName) {
@@ -408,41 +770,156 @@
         document.getElementById('nav-' + tabName).classList.add('active');
     }
 
-    // Save Profile Information
+    // Level Selection (1 to 12)
+    function changeSelectedLevel(dir) {
+        const next = selectedLevel + dir;
+        if (next >= 1 && next <= state.maxUnlockedLevel && next <= 12) {
+            selectedLevel = next;
+            updateLevelUI();
+        }
+    }
+
+    function updateLevelUI() {
+        document.getElementById('selectedLevelText').innerText = selectedLevel;
+        document.getElementById('startBtnLvl').innerText = selectedLevel;
+        document.getElementById('prevLvlBtn').disabled = (selectedLevel <= 1);
+        document.getElementById('nextLvlBtn').disabled = (selectedLevel >= state.maxUnlockedLevel || selectedLevel >= 12);
+
+        const rivalsCount = Math.min(5, 2 + Math.floor(selectedLevel / 3));
+        const diffLabel = selectedLevel <= 4 ? 'লং হাইওয়ে ট্র্যাক' : (selectedLevel <= 8 ? 'হাই-স্পিড চ্যালেঞ্জ' : 'এক্সট্রিম মাস্টার ট্র্যাক');
+        document.getElementById('levelDifficultyText').innerText = `${diffLabel} • ${rivalsCount} প্রতিদ্বন্দ্বী গাড়ি`;
+    }
+
+    // Shop Logic
+    function switchShopTab(category) {
+        currentShopCategory = category;
+        document.querySelectorAll('.shop-tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.getElementById('shopTab-' + category).classList.add('active');
+        renderShop();
+    }
+
+    function updateSelectedPreview() {
+        const car = CATALOG.cars.find(c => c.id === state.equipped.car) || CATALOG.cars[0];
+        const des = CATALOG.designs.find(d => d.id === state.equipped.design) || CATALOG.designs[0];
+        const road = CATALOG.roads.find(r => r.id === state.equipped.road) || CATALOG.roads[0];
+
+        document.getElementById('heroCarEmoji').innerText = car.icon;
+        document.getElementById('currentCarLabel').innerText = car.name;
+        document.getElementById('currentDesignLabel').innerText = des.name;
+        document.getElementById('currentRoadLabel').innerText = road.name;
+    }
+
+    function renderShop() {
+        const grid = document.getElementById('shopItemsGrid');
+        grid.innerHTML = '';
+        const items = CATALOG[currentShopCategory];
+        const equipKey = currentShopCategory === 'cars' ? 'car' : (currentShopCategory === 'designs' ? 'design' : 'road');
+
+        items.forEach(item => {
+            const isUnlocked = state.unlocked.includes(item.id);
+            const isEquipped = state.equipped[equipKey] === item.id;
+
+            const card = document.createElement('div');
+            card.className = 'shop-item' + (isEquipped ? ' equipped' : '');
+
+            let btnHtml = '';
+            if (isEquipped) {
+                btnHtml = `<button class="shop-btn" style="background:#16a34a; color:white;" disabled>✓ সিলেক্টেড</button>`;
+            } else if (isUnlocked) {
+                btnHtml = `<button class="shop-btn" style="background:#2563eb; color:white;" onclick="equipItem('${equipKey}', '${item.id}')">সিলেক্ট করুন</button>`;
+            } else {
+                btnHtml = `<button class="shop-btn" style="background:#d97706; color:white;" onclick="buyItem('${equipKey}', '${item.id}', ${item.price})">🪙 ${item.price} কিনুন</button>`;
+            }
+
+            card.innerHTML = `
+                <div class="shop-icon">${item.icon}</div>
+                <div class="shop-name">${item.name}</div>
+                <div class="shop-meta">${isUnlocked ? 'আনলক করা আছে' : 'দাম: ' + item.price + ' কয়েন'}</div>
+                ${btnHtml}
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function buyItem(equipKey, itemId, price) {
+        if (state.balance < price) {
+            alert("পর্যাপ্ত কয়েন নেই! রেস জিতে বা ভিডিও অ্যাড দেখে আরও কয়েন জমান।");
+            return;
+        }
+        updateBalance(-price);
+        state.unlocked.push(itemId);
+        state.equipped[equipKey] = itemId;
+        saveState();
+        updateSelectedPreview();
+        renderShop();
+        alert("অভিনন্দন! নতুন গাড়ি/ডিজাইন/রোড আনলক করে সেট করা হয়েছে।");
+    }
+
+    function equipItem(equipKey, itemId) {
+        state.equipped[equipKey] = itemId;
+        saveState();
+        updateSelectedPreview();
+        renderShop();
+    }
+
+    // Profile & Withdraw Logic
     function saveProfile() {
         const email = document.getElementById('userEmail').value;
         const phone = document.getElementById('savedPhone').value;
-
         if (!email || !phone) {
             alert("অনুগ্রহ করে ইমেইল এবং ফোন নাম্বার উভয়ই দিন।");
             return;
         }
-
         state.email = email;
         state.phone = phone;
-
         localStorage.setItem('user_email', email);
         localStorage.setItem('user_phone', phone);
         document.getElementById('withdrawAccount').value = phone;
-
         alert("প্রোফাইল সফলভাবে সেভ করা হয়েছে!");
     }
 
-    // AdMob Bridge & Rewarded Ad System
-    function showAdmobRewardedAd() {
-        // Native Android Bridge Check
+    function submitWithdrawal() {
+        const method = document.getElementById('paymentMethod').value;
+        const account = document.getElementById('withdrawAccount').value;
+        const amount = parseInt(document.getElementById('withdrawAmountSelect').value);
+
+        if (!account || account.length < 11) {
+            alert("অনুগ্রহ করে সঠিক ১১ ডিজিটের বিকাশ/নগদ নম্বর দিন।");
+            return;
+        }
+        if (state.balance < amount) {
+            alert("আপনার একাউন্টে পর্যাপ্ত কয়েন নেই! প্রয়োজন: " + amount + " কয়েন।");
+            return;
+        }
+
+        updateBalance(-amount);
+        state.pendingWithdraw = true;
+        localStorage.setItem('pending_withdraw', 'true');
+        document.getElementById('processingNotice').style.display = 'block';
+        alert(method + " নম্বর " + account + "-এ " + amount + " কয়েনের উইথড্রয়াল রিকোয়েস্ট জমা হয়েছে। প্রসেস হতে ১০ দিন সময় লাগবে।");
+    }
+
+    // AdMob Rewarded Ad Bridge
+    function showAdmobRewardedAd(purpose = 'manual') {
+        adPurpose = purpose;
         if (window.Android && typeof window.Android.showRewardedAd === 'function') {
             window.Android.showRewardedAd(ADMOB_AD_UNIT_ID);
         } else {
-            // Web Preview Simulation
             showSimulatedAd();
         }
     }
 
-    // Callback called from Android Native App on Ad Completed
     function onRewardedAdCompleted() {
-        updateBalance(1);
-        alert("অভিনন্দন! আপনি ১ টাকা রিওয়ার্ড পেয়েছেন।");
+        updateBalance(10);
+        if (adPurpose === 'level_win') {
+            nextLevelAdWatched = true;
+            const nextBtn = document.getElementById('nextLevelBtn');
+            if (selectedLevel < 12) {
+                nextBtn.disabled = false;
+                nextBtn.innerText = `লেভেল ${selectedLevel + 1} শুরু করুন ➡️`;
+            }
+        }
+        alert("অভিনন্দন! ভিডিও দেখার জন্য ১০ কয়েন রিওয়ার্ড পেয়েছেন।");
     }
 
     function showSimulatedAd() {
@@ -453,7 +930,8 @@
         const bodyEl = document.getElementById('modalBody');
 
         titleEl.innerText = "বিজ্ঞাপন চলছে...";
-        bodyEl.innerText = "রিওয়ার্ড পেতে ১০ সেকেন্ড ভিডিওটি মনোযোগ দিয়ে দেখুন।";
+        bodyEl.innerText = "অ্যাড শেষ হওয়ার পরেই আপনি পরবর্তী লেভেলে যেতে পারবেন।";
+        timerEl.style.display = 'block';
         closeBtn.style.display = 'none';
         modal.classList.add('active');
 
@@ -465,9 +943,17 @@
             timerEl.innerText = left;
             if (left <= 0) {
                 clearInterval(interval);
-                updateBalance(1);
-                titleEl.innerText = "রিওয়ার্ড অর্জিত হয়েছে!";
-                bodyEl.innerText = "আপনার অ্যাকাউন্টে ১ টাকা সফলভাবে যোগ হয়েছে।";
+                updateBalance(10);
+                if (adPurpose === 'level_win') {
+                    nextLevelAdWatched = true;
+                    const nextBtn = document.getElementById('nextLevelBtn');
+                    if (selectedLevel < 12) {
+                        nextBtn.disabled = false;
+                        nextBtn.innerText = `লেভেল ${selectedLevel + 1} শুরু করুন ➡️`;
+                    }
+                }
+                titleEl.innerText = "অ্যাড সম্পন্ন হয়েছে!";
+                bodyEl.innerText = "আপনার ওয়ালেটে ১০ কয়েন যোগ হয়েছে। এখন পরবর্তী লেভেলে যেতে পারবেন।";
                 closeBtn.style.display = 'block';
             }
         }, 1000);
@@ -477,170 +963,532 @@
         document.getElementById('adModal').classList.remove('active');
     }
 
-    // Withdrawal Logic
-    function submitWithdrawal() {
-        const method = document.getElementById('paymentMethod').value;
-        const account = document.getElementById('withdrawAccount').value;
-        const amount = parseInt(document.getElementById('withdrawAmountSelect').value);
+    // ================= LONG-TRACK ACCIDENT & 12-LEVEL RACING ENGINE =================
+    let raceRunning = false;
+    let animFrameId = null;
+    let steeringAngle = 0; // -1 to +1
+    let isPowerPressed = false;
+    let isBrakePressed = false;
 
-        if (!account || account.length < 11) {
-            alert("অনুগ্রহ করে সঠিক ১১ ডিজিটের বিকাশ/নগদ নম্বর দিন।");
-            return;
-        }
+    let playerX = 0;
+    let playerSpeed = 0;
+    let playerDistance = 0;
+    let levelTargetDistance = 6000;
+    let roadOffset = 0;
 
-        if (state.balance < amount) {
-            alert("আপনার একাউন্টে পর্যাপ্ত ব্যালেন্স নেই! নির্বাচিত উইথড্র অ্যামাউন্ট: " + amount + " টাকা।");
-            return;
-        }
+    let rivalCars = [];
+    let coinsOnRoad = [];
+    let hazards = [];
+    let frameCounter = 0;
+    let raceEarnedCoins = 0;
+    let crashReason = '';
 
-        // Deduct Balance
-        updateBalance(-amount);
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const wheelEl = document.getElementById('steeringWheel');
+    const powerEl = document.getElementById('powerPedal');
+    const brakeEl = document.getElementById('brakePedal');
 
-        // Set Pending Status
-        state.pendingWithdraw = true;
-        localStorage.setItem('pending_withdraw', 'true');
-        document.getElementById('processingNotice').style.display = 'block';
+    // Steering Wheel Rotation Controls
+    let wheelActive = false;
+    let wheelStartX = 0;
 
-        alert(method + " নম্বর " + account + "-এ " + amount + " টাকার উইথড্রয়াল রিকোয়েস্ট সফলভাবে জমা হয়েছে। প্রসেস হতে ১০ দিন সময় লাগবে।");
+    function handleWheelStart(clientX) {
+        wheelActive = true;
+        wheelStartX = clientX;
+    }
+    function handleWheelMove(clientX) {
+        if (!wheelActive) return;
+        const delta = clientX - wheelStartX;
+        steeringAngle = Math.max(-1, Math.min(1, delta / 52));
+        wheelEl.style.transform = `rotate(${steeringAngle * 80}deg)`;
+    }
+    function handleWheelEnd() {
+        wheelActive = false;
+        steeringAngle = 0;
+        wheelEl.style.transform = 'rotate(0deg)';
     }
 
-    // Mini Games Logic
-    let gameInterval;
+    wheelEl.addEventListener('touchstart', e => { e.preventDefault(); handleWheelStart(e.touches[0].clientX); }, { passive: false });
+    wheelEl.addEventListener('touchmove', e => { e.preventDefault(); handleWheelMove(e.touches[0].clientX); }, { passive: false });
+    wheelEl.addEventListener('touchend', handleWheelEnd);
+    wheelEl.addEventListener('mousedown', e => handleWheelStart(e.clientX));
+    window.addEventListener('mousemove', e => handleWheelMove(e.clientX));
+    window.addEventListener('mouseup', handleWheelEnd);
 
-    function startGame(id) {
-        document.getElementById('gameScreen').style.display = 'block';
-        const container = document.getElementById('gamePlayArea');
-        const title = document.getElementById('activeGameTitle');
-
-        container.innerHTML = '';
-        if (gameInterval) clearInterval(gameInterval);
-
-        if (id === 1) {
-            title.innerText = "স্টার ক্যাচার";
-            container.innerHTML = `<p style="font-size:13px; margin-bottom:10px;">নিচের বাটনে ট্যাপ করে ১০টি তারা সংগ্রহ করুন!</p>
-                <div id="starCount" style="font-size: 20px; font-weight:bold; color:#f59e0b; margin-bottom:10px;">⭐ 0 / 10</div>
-                <button class="btn btn-primary" onclick="catchStar()">তারা ক্যাচ করুন!</button>`;
-        } else if (id === 2) {
-            title.innerText = "মেমোরি ম্যাচ";
-            container.innerHTML = `<p style="font-size:13px;">সবগুলো কার্ডে ক্লিক করে ইমোজি ম্যাচ শেষ করুন:</p>
-                <div class="grid-game" id="cardGrid"></div>`;
-            setupMemoryGame();
-        } else if (id === 3) {
-            title.innerText = "স্পিড ট্যাপ";
-            let clicks = 0;
-            container.innerHTML = `<p style="font-size:13px;">১০ সেকেন্ডে যতটা সম্ভব দ্রুত ট্যাপ করুন!</p>
-                <div id="clickCount" style="font-size: 22px; margin: 10px 0; color:#38bdf8;">ক্লিক: 0</div>
-                <button class="btn btn-success" onclick="speedTapClick()">ট্যাপ করুন!</button>`;
-        } else if (id === 4) {
-            title.innerText = "ম্যাথ স্প্রিন্ট";
-            setupMathGame();
-        }
-    }
-
-    let starScore = 0;
-    function catchStar() {
-        starScore++;
-        document.getElementById('starCount').innerText = "⭐ " + starScore + " / 10";
-        if (starScore >= 10) {
-            starScore = 0;
-            finishGameReward("স্টার ক্যাচার সম্পন্ন হয়েছে!");
-        }
-    }
-
-    function setupMemoryGame() {
-        const grid = document.getElementById('cardGrid');
-        const emojis = ['🍎', '🍎', '🍌', '🍌', '🍇', '🍇'];
-        emojis.sort(() => Math.random() - 0.5);
-
-        grid.innerHTML = '';
-        let matched = 0;
-        let selected = [];
-
-        emojis.forEach((emoji, index) => {
-            const card = document.createElement('div');
-            card.className = 'grid-card';
-            card.innerText = '❓';
-            card.onclick = () => {
-                if (card.innerText !== '❓' || selected.length >= 2) return;
-                card.innerText = emoji;
-                card.classList.add('flipped');
-                selected.push({ card, emoji });
-
-                if (selected.length === 2) {
-                    if (selected[0].emoji === selected[1].emoji) {
-                        matched += 2;
-                        selected = [];
-                        if (matched === emojis.length) {
-                            setTimeout(() => finishGameReward("মেমোরি ম্যাচ গেম জিতেছে!"), 500);
-                        }
-                    } else {
-                        setTimeout(() => {
-                            selected[0].card.innerText = '❓';
-                            selected[1].card.innerText = '❓';
-                            selected[0].card.classList.remove('flipped');
-                            selected[1].card.classList.remove('flipped');
-                            selected = [];
-                        }, 700);
-                    }
-                }
-            };
-            grid.appendChild(card);
-        });
-    }
-
-    let tapCount = 0;
-    let tapTimer;
-    function speedTapClick() {
-        if (tapCount === 0) {
-            tapTimer = setTimeout(() => {
-                if (tapCount >= 20) {
-                    finishGameReward("স্পিড ট্যাপ চ্যালেঞ্জ সফল হয়েছে!");
-                } else {
-                    alert("সময় শেষ! আপনি মাত্র " + tapCount + " বার ট্যাপ করতে পেরেছেন। ২০ বার চেষ্টা করুন।");
-                }
-                tapCount = 0;
-                document.getElementById('clickCount').innerText = "ক্লিক: 0";
-            }, 10000);
-        }
-        tapCount++;
-        document.getElementById('clickCount').innerText = "ক্লিক: " + tapCount;
-    }
-
-    function setupMathGame() {
-        const container = document.getElementById('gamePlayArea');
-        const num1 = Math.floor(Math.random() * 10) + 1;
-        const num2 = Math.floor(Math.random() * 10) + 1;
-        const ans = num1 + num2;
-
-        container.innerHTML = `
-            <p style="font-size:16px; margin-bottom:10px;">উত্তর দিন: <b>${num1} + ${num2} = ?</b></p>
-            <input type="number" id="mathAns" class="form-control" style="margin-bottom:10px;" placeholder="আপনার উত্তর">
-            <button class="btn btn-primary" onclick="checkMath(${ans})">সাবমিট</button>
-        `;
-    }
-
-    function checkMath(correctAns) {
-        const userAns = parseInt(document.getElementById('mathAns').value);
-        if (userAns === correctAns) {
-            finishGameReward("সঠিক উত্তর দেওয়া হয়েছে!");
+    // Power & Brake Controls
+    function setPower(val) {
+        isPowerPressed = val;
+        if (val) {
+            powerEl.classList.add('pressed');
+            setBrake(false);
         } else {
-            alert("ভুল উত্তর! আবার চেষ্টা করুন।");
-            setupMathGame();
+            powerEl.classList.remove('pressed');
+        }
+    }
+    function setBrake(val) {
+        isBrakePressed = val;
+        if (val) {
+            brakeEl.classList.add('pressed');
+            setPower(false);
+        } else {
+            brakeEl.classList.remove('pressed');
         }
     }
 
-    function finishGameReward(msg) {
-        closeGame();
-        alert(msg + " এখন রিওয়ার্ড নিতে একটি অ্যাড দেখুন।");
-        showAdmobRewardedAd();
+    powerEl.addEventListener('touchstart', e => { e.preventDefault(); setPower(true); }, { passive: false });
+    powerEl.addEventListener('touchend', e => { e.preventDefault(); setPower(false); }, { passive: false });
+    powerEl.addEventListener('mousedown', () => setPower(true));
+    powerEl.addEventListener('mouseup', () => setPower(false));
+    powerEl.addEventListener('mouseleave', () => setPower(false));
+
+    brakeEl.addEventListener('touchstart', e => { e.preventDefault(); setBrake(true); }, { passive: false });
+    brakeEl.addEventListener('touchend', e => { e.preventDefault(); setBrake(false); }, { passive: false });
+    brakeEl.addEventListener('mousedown', () => setBrake(true));
+    brakeEl.addEventListener('mouseup', () => setBrake(false));
+    brakeEl.addEventListener('mouseleave', () => setBrake(false));
+
+    // Detailed Modern Hypercar & Supercar Renderer
+    function drawHypercar(x, y, w, h, bodyType, primaryColor, secondaryColor, accentColor, trimColor, neonGlow, isTurbo, steerTilt) {
+        ctx.save();
+        ctx.translate(x, y + h / 2);
+        ctx.rotate(steerTilt);
+
+        if (neonGlow) {
+            ctx.shadowColor = accentColor;
+            ctx.shadowBlur = 16;
+        }
+
+        // Wide Performance Tires
+        ctx.fillStyle = '#050811';
+        ctx.fillRect(-w / 2 - 4, -h / 2 + 12, 5, 18);
+        ctx.fillRect(w / 2 - 1, -h / 2 + 12, 5, 18);
+        ctx.fillRect(-w / 2 - 4, h / 2 - 30, 5, 18);
+        ctx.fillRect(w / 2 - 1, h / 2 - 30, 5, 18);
+
+        // Sculpted Hypercar Chassis
+        ctx.fillStyle = primaryColor;
+        ctx.beginPath();
+        ctx.moveTo(-w * 0.30, -h / 2);
+        ctx.lineTo(w * 0.30, -h / 2);
+        ctx.lineTo(w * 0.50, -h * 0.16);
+        ctx.lineTo(w * 0.47, h * 0.44);
+        ctx.lineTo(-w * 0.47, h * 0.44);
+        ctx.lineTo(-w * 0.50, -h * 0.16);
+        ctx.closePath();
+        ctx.fill();
+
+        // Front Splitter & Air Intakes
+        ctx.fillStyle = secondaryColor;
+        ctx.fillRect(-w * 0.38, -h / 2 + 2, w * 0.76, 6);
+
+        // Center Design Stripe / Hood Vent
+        ctx.fillStyle = accentColor;
+        ctx.fillRect(-4, -h / 2 + 6, 8, h * 0.36);
+
+        // Panoramic Cockpit Canopy
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.moveTo(-w * 0.30, -h * 0.18);
+        ctx.lineTo(w * 0.30, -h * 0.18);
+        ctx.lineTo(w * 0.34, h * 0.16);
+        ctx.lineTo(-w * 0.34, h * 0.16);
+        ctx.closePath();
+        ctx.fill();
+
+        // Glass Highlight Reflection
+        ctx.strokeStyle = trimColor;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Engine Louvers on Rear Deck
+        ctx.fillStyle = secondaryColor;
+        for (let i = 0; i < 3; i++) {
+            ctx.fillRect(-w * 0.24, h * 0.22 + i * 5, w * 0.48, 2.5);
+        }
+
+        // GT Rear Wing Spoiler
+        ctx.fillStyle = '#090d16';
+        ctx.fillRect(-w * 0.53, h * 0.39, w * 1.06, 6);
+        ctx.fillStyle = trimColor;
+        ctx.fillRect(-w * 0.53, h * 0.39, 3.5, 6);
+        ctx.fillRect(w * 0.53 - 3.5, h * 0.39, 3.5, 6);
+
+        // Sharp LED Headlights
+        ctx.fillStyle = '#fef9c3';
+        ctx.fillRect(-w * 0.38, -h / 2 + 4, 8, 3.5);
+        ctx.fillRect(w * 0.38 - 8, -h / 2 + 4, 8, 3.5);
+
+        // Red Brake Light Bar when Braking
+        if (isBrakePressed && steerTilt !== undefined) {
+            ctx.fillStyle = '#ef4444';
+            ctx.shadowColor = '#ef4444';
+            ctx.shadowBlur = 14;
+            ctx.fillRect(-w * 0.42, h * 0.44, w * 0.84, 3.5);
+        }
+
+        // Twin Exhaust Nitro Flames on Power Boost
+        if (isTurbo) {
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath();
+            ctx.moveTo(-12, h * 0.46);
+            ctx.lineTo(-7, h * 0.46 + 18 + Math.random() * 10);
+            ctx.lineTo(-2, h * 0.46);
+            ctx.moveTo(2, h * 0.46);
+            ctx.lineTo(7, h * 0.46 + 18 + Math.random() * 10);
+            ctx.lineTo(12, h * 0.46);
+            ctx.fill();
+        }
+
+        ctx.restore();
     }
 
-    function closeGame() {
-        document.getElementById('gameScreen').style.display = 'none';
-        if (gameInterval) clearInterval(gameInterval);
+    function startRacingGame() {
+        document.getElementById('raceResultOverlay').style.display = 'none';
+        const fs = document.getElementById('racingFullscreen');
+        fs.style.display = 'flex';
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const W = canvas.width;
+        const roadWidth = Math.min(W * 0.84, 370);
+        const roadLeft = (W - roadWidth) / 2;
+
+        playerX = W / 2;
+        playerSpeed = 5.5;
+        playerDistance = 0;
+        levelTargetDistance = 5500 + (selectedLevel * 900);
+        raceEarnedCoins = 0;
+        crashReason = '';
+        nextLevelAdWatched = false;
+        coinsOnRoad = [];
+        hazards = [];
+        rivalCars = [];
+        frameCounter = 0;
+        steeringAngle = 0;
+        isPowerPressed = false;
+        isBrakePressed = false;
+
+        const rivalSpecs = [
+            { type: 'porsche', p: '#e2e8f0', s: '#94a3b8', a: '#ef4444', t: '#ffffff' },
+            { type: 'lambo', p: '#22c55e', s: '#15803d', a: '#facc15', t: '#bbf7d0' },
+            { type: 'bugatti', p: '#3b82f6', s: '#1d4ed8', a: '#38bdf8', t: '#bfdbfe' },
+            { type: 'ferrari', p: '#f97316', s: '#c2410c', a: '#fde047', t: '#fed7aa' },
+            { type: 'jesko', p: '#ec4899', s: '#9d174d', a: '#f472b6', t: '#fbcfe8' }
+        ];
+        const rivalCount = Math.min(5, 2 + Math.floor(selectedLevel / 3));
+        for (let i = 0; i < rivalCount; i++) {
+            const laneOffset = ((i + 1) / (rivalCount + 1)) * roadWidth;
+            const spec = rivalSpecs[i % rivalSpecs.length];
+            rivalCars.push({
+                x: roadLeft + laneOffset,
+                distance: 350 + i * 680,
+                baseSpeed: 5.0 + (selectedLevel * 0.42) + (i * 0.22),
+                type: spec.type,
+                primary: spec.p,
+                secondary: spec.s,
+                accent: spec.a,
+                trim: spec.t
+            });
+        }
+
+        document.getElementById('hudLevel').innerText = selectedLevel;
+        document.getElementById('raceCoins').innerText = state.balance;
+
+        raceRunning = true;
+        gameLoop();
     }
 
-    // Initialize Page
+    function stopRacingGame() {
+        raceRunning = false;
+        if (animFrameId) cancelAnimationFrame(animFrameId);
+        document.getElementById('racingFullscreen').style.display = 'none';
+        document.getElementById('raceResultOverlay').style.display = 'none';
+        updateLevelUI();
+        renderShop();
+    }
+
+    function proceedNextLevel() {
+        if (crashReason) {
+            startRacingGame();
+            return;
+        }
+        if (selectedLevel < 12) {
+            if (!nextLevelAdWatched) {
+                showAdmobRewardedAd('level_win');
+                return;
+            }
+            selectedLevel++;
+            startRacingGame();
+        } else {
+            stopRacingGame();
+        }
+    }
+
+    function triggerAccident(reasonText) {
+        raceRunning = false;
+        if (animFrameId) cancelAnimationFrame(animFrameId);
+        crashReason = reasonText;
+
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.45)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const overlay = document.getElementById('raceResultOverlay');
+        const box = document.getElementById('resultBoxEl');
+        const icon = document.getElementById('resultIcon');
+        const title = document.getElementById('resultTitle');
+        const desc = document.getElementById('resultDesc');
+        const nextBtn = document.getElementById('nextLevelBtn');
+
+        box.classList.add('crash-box');
+        icon.innerText = '💥';
+        title.style.color = '#f87171';
+        title.innerText = 'অ্যাক্সিডেন্ট হয়েছে!';
+        desc.innerHTML = `${reasonText}<br>লেভেল <b>${selectedLevel}</b> আবার <b>প্রথম থেকে</b> শুরু করতে হবে।`;
+        nextBtn.disabled = false;
+        nextBtn.style.display = 'block';
+        nextBtn.className = 'btn btn-warning';
+        nextBtn.innerText = `লেভেল ${selectedLevel} প্রথম থেকে শুরু করুন 🔄`;
+
+        overlay.style.display = 'flex';
+    }
+
+    function finishRaceLevel() {
+        raceRunning = false;
+        if (animFrameId) cancelAnimationFrame(animFrameId);
+        crashReason = '';
+        nextLevelAdWatched = false;
+
+        let rank = 1;
+        rivalCars.forEach(r => {
+            if (r.distance > playerDistance) rank++;
+        });
+
+        const winBonus = rank === 1 ? (15 + selectedLevel * 3) : (5 + selectedLevel);
+        updateBalance(winBonus);
+
+        const overlay = document.getElementById('raceResultOverlay');
+        const box = document.getElementById('resultBoxEl');
+        const icon = document.getElementById('resultIcon');
+        const title = document.getElementById('resultTitle');
+        const desc = document.getElementById('resultDesc');
+        const nextBtn = document.getElementById('nextLevelBtn');
+
+        box.classList.remove('crash-box');
+        title.style.color = '#facc15';
+
+        if (rank === 1) {
+            if (selectedLevel < 12 && state.maxUnlockedLevel === selectedLevel) {
+                state.maxUnlockedLevel = selectedLevel + 1;
+                saveState();
+            }
+            icon.innerText = selectedLevel === 12 ? '👑' : '🏆';
+            title.innerText = selectedLevel === 12 ? 'চ্যাম্পিয়ন! ১২ লেভেল জয়ী!' : `লেভেল ${selectedLevel} বিজয়ী (WIN)!`;
+            desc.innerHTML = `আপনি সবার আগে ফিনিশ লাইন পার হয়েছেন!<br>রেস বোনাস: <b>+${winBonus} কয়েন</b> ও রাস্তার কয়েন: <b>+${raceEarnedCoins}</b>`;
+
+            if (selectedLevel < 12) {
+                nextBtn.style.display = 'block';
+                nextBtn.className = 'btn btn-success';
+                nextBtn.disabled = true;
+                nextBtn.innerText = 'অ্যাড দেখা হচ্ছে... (শেষ হলে পরের লেভেল)';
+                overlay.style.display = 'flex';
+                showAdmobRewardedAd('level_win');
+                return;
+            } else {
+                nextBtn.style.display = 'none';
+            }
+        } else {
+            icon.innerText = '🥈';
+            title.innerText = `পজিশন #${rank} — আবার চেষ্টা করুন!`;
+            desc.innerHTML = `পরের লেভেলে যেতে হলে <b>১ম (1st)</b> হয়ে ফিনিশ লাইন পার হতে হবে।<br>সান্ত্বনা বোনাস: <b>+${winBonus} কয়েন</b>`;
+            nextBtn.disabled = false;
+            nextBtn.style.display = 'block';
+            nextBtn.className = 'btn btn-success';
+            nextBtn.innerText = `লেভেল ${selectedLevel} আবার খেলুন 🔄`;
+        }
+
+        overlay.style.display = 'flex';
+    }
+
+    function gameLoop() {
+        if (!raceRunning) return;
+
+        const carCfg = CATALOG.cars.find(c => c.id === state.equipped.car) || CATALOG.cars[0];
+        const desCfg = CATALOG.designs.find(d => d.id === state.equipped.design) || CATALOG.designs[0];
+        const roadCfg = CATALOG.roads.find(r => r.id === state.equipped.road) || CATALOG.roads[0];
+
+        const normalCruise = 5.6 + carCfg.speedBonus;
+        const maxTurboSpeed = normalCruise * 1.9;
+
+        if (isPowerPressed) {
+            playerSpeed += (maxTurboSpeed - playerSpeed) * 0.08;
+        } else if (isBrakePressed) {
+            playerSpeed += (1.8 - playerSpeed) * 0.14;
+        } else {
+            playerSpeed += (normalCruise - playerSpeed) * 0.06;
+        }
+
+        playerDistance += playerSpeed;
+        document.getElementById('raceSpeed').innerText = Math.round(playerSpeed * 16) + ' km/h';
+
+        const progressPct = Math.min(100, (playerDistance / levelTargetDistance) * 100);
+        document.getElementById('raceProgressFill').style.width = progressPct + '%';
+
+        const W = canvas.width;
+        const H = canvas.height;
+        const roadWidth = Math.min(W * 0.84, 370);
+        const roadLeft = (W - roadWidth) / 2;
+        const roadRight = roadLeft + roadWidth;
+
+        ctx.fillStyle = roadCfg.bg;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.fillStyle = roadCfg.road;
+        ctx.fillRect(roadLeft, 0, roadWidth, H);
+
+        roadOffset = (roadOffset + playerSpeed) % 70;
+        ctx.fillStyle = roadCfg.curb;
+        ctx.fillRect(roadLeft - 8, 0, 8, H);
+        ctx.fillRect(roadRight, 0, 8, H);
+
+        ctx.strokeStyle = roadCfg.line;
+        ctx.lineWidth = 4;
+        ctx.setLineDash([36, 34]);
+        ctx.lineDashOffset = -roadOffset;
+        ctx.beginPath();
+        ctx.moveTo(roadLeft + roadWidth / 3, 0);
+        ctx.lineTo(roadLeft + roadWidth / 3, H);
+        ctx.moveTo(roadLeft + (roadWidth * 2) / 3, 0);
+        ctx.lineTo(roadLeft + (roadWidth * 2) / 3, H);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const carW = 46;
+        const carH = 84;
+        const playerScreenY = H - 215;
+
+        const distRemaining = levelTargetDistance - playerDistance;
+        if (distRemaining < H) {
+            const finishY = playerScreenY - distRemaining;
+            const sqSize = 16;
+            const cols = Math.floor(roadWidth / sqSize);
+            for (let r = 0; r < 2; r++) {
+                for (let c = 0; c < cols; c++) {
+                    ctx.fillStyle = (r + c) % 2 === 0 ? '#ffffff' : '#090d16';
+                    ctx.fillRect(roadLeft + c * sqSize, finishY + r * sqSize, sqSize, sqSize);
+                }
+            }
+        }
+
+        playerX += steeringAngle * (isPowerPressed ? 7.6 : 5.5);
+        if (playerX < roadLeft + carW / 2 + 8) playerX = roadLeft + carW / 2 + 8;
+        if (playerX > roadRight - carW / 2 - 8) playerX = roadRight - carW / 2 - 8;
+
+        frameCounter++;
+        if (frameCounter % 55 === 0) {
+            const laneX = roadLeft + 32 + Math.random() * (roadWidth - 64);
+            coinsOnRoad.push({ x: laneX, y: -35, r: 14 });
+        }
+        const hazardFreq = Math.max(85, 190 - selectedLevel * 8);
+        if (frameCounter % hazardFreq === 0) {
+            const obsX = roadLeft + 38 + Math.random() * (roadWidth - 76);
+            hazards.push({ x: obsX, y: -50, w: 44, h: 22 });
+        }
+
+        for (let i = coinsOnRoad.length - 1; i >= 0; i--) {
+            let c = coinsOnRoad[i];
+            c.y += playerSpeed;
+
+            ctx.beginPath();
+            ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+            ctx.fillStyle = '#facc15';
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = '#b45309';
+            ctx.stroke();
+
+            ctx.fillStyle = '#78350f';
+            ctx.font = 'bold 13px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('৳', c.x, c.y + 4);
+
+            if (Math.abs(c.x - playerX) < (carW / 2 + c.r) && Math.abs(c.y - (playerScreenY + carH / 2)) < (carH / 2 + c.r)) {
+                updateBalance(1);
+                raceEarnedCoins++;
+                coinsOnRoad.splice(i, 1);
+                continue;
+            }
+            if (c.y > H + 40) coinsOnRoad.splice(i, 1);
+        }
+
+        for (let i = hazards.length - 1; i >= 0; i--) {
+            let h = hazards[i];
+            h.y += playerSpeed;
+
+            ctx.fillStyle = '#dc2626';
+            ctx.fillRect(h.x - h.w / 2, h.y - h.h / 2, h.w, h.h);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(h.x - h.w / 2 + 6, h.y - h.h / 2 + 4, 8, h.h - 8);
+            ctx.fillRect(h.x + h.w / 2 - 14, h.y - h.h / 2 + 4, 8, h.h - 8);
+
+            if (Math.abs(h.x - playerX) < (carW / 2 + h.w / 2 - 6) && Math.abs(h.y - (playerScreenY + carH / 2)) < (carH / 2 + h.h / 2 - 6)) {
+                triggerAccident('রাস্তার ব্যারিয়ারে প্রচণ্ড ধাক্কা লেগে গাড়ি অ্যাক্সিডেন্ট করেছে!');
+                return;
+            }
+            if (h.y > H + 50) hazards.splice(i, 1);
+        }
+
+        let currentRank = 1;
+        rivalCars.forEach((rival, idx) => {
+            const gap = playerDistance - rival.distance;
+            let aiSpeed = rival.baseSpeed;
+            if (gap > 650) aiSpeed += 1.2;
+            else if (gap < -650) aiSpeed -= 0.8;
+
+            rival.distance += aiSpeed;
+            rival.x += Math.sin((frameCounter + idx * 55) * 0.022) * 0.75;
+            rival.x = Math.max(roadLeft + carW / 2 + 10, Math.min(roadRight - carW / 2 - 10, rival.x));
+
+            if (rival.distance > playerDistance) currentRank++;
+
+            const relY = playerScreenY - (rival.distance - playerDistance);
+            if (relY > -130 && relY < H + 130) {
+                drawHypercar(rival.x, relY, carW, carH, rival.type, rival.primary, rival.secondary, rival.accent, rival.trim, false, true, 0);
+
+                if (Math.abs(rival.x - playerX) < carW - 8 && Math.abs(relY - playerScreenY) < carH - 12) {
+                    triggerAccident('প্রতিদ্বন্দ্বী গাড়ির সাথে ধাক্কা লেগে অ্যাক্সিডেন্ট হয়েছে!');
+                }
+            }
+        });
+
+        if (!raceRunning) return;
+
+        const rankSuffix = currentRank === 1 ? '1st' : (currentRank === 2 ? '2nd' : (currentRank === 3 ? '3rd' : currentRank + 'th'));
+        document.getElementById('hudRank').innerText = rankSuffix;
+
+        drawHypercar(
+            playerX,
+            playerScreenY,
+            carW,
+            carH,
+            carCfg.bodyType,
+            carCfg.primary,
+            carCfg.secondary,
+            desCfg.accent,
+            desCfg.trim,
+            desCfg.neon,
+            isPowerPressed,
+            steeringAngle * 0.16
+        );
+
+        if (playerDistance >= levelTargetDistance) {
+            finishRaceLevel();
+            return;
+        }
+
+        animFrameId = requestAnimationFrame(gameLoop);
+    }
+
     window.onload = init;
 </script>
 </body>
